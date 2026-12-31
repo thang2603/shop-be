@@ -35,7 +35,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         password: config.database.password,
         database: config.database.database,
         autoLoadEntities: true,
-        synchronize: false,
+        synchronize: true,
         extra: {
           allowPublicKeyRetrieval: true,
         },
