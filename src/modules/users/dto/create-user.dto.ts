@@ -24,17 +24,11 @@ export class CreateUserDto {
   @MaxLength(100)
   password: string;
 
-  @ApiPropertyOptional({ example: 'Nguyễn Văn A', maxLength: 150 })
-  @IsOptional()
+  @ApiProperty({ example: 'Nguyễn Văn A', maxLength: 150 })
   @IsString()
+  @IsNotEmpty()
   @MaxLength(150)
-  fullName?: string;
-
-  @ApiPropertyOptional({ example: '0912345678', maxLength: 20 })
-  @IsOptional()
-  @IsString()
-  @MaxLength(20)
-  phone?: string;
+  fullName: string;
 
   @ApiPropertyOptional({ enum: UserRole, default: UserRole.STAFF })
   @IsOptional()

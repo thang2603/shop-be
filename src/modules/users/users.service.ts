@@ -34,7 +34,6 @@ export class UsersService {
       username: normalizedUsername,
       passwordHash,
       fullName: dto.fullName?.trim() ?? null,
-      phone: dto.phone?.trim() ?? null,
       role: dto.role ?? UserRole.STAFF,
       isActive: dto.isActive ?? true,
     });
@@ -57,9 +56,30 @@ export class UsersService {
     return user;
   }
 
-  findByUsernameWithPassword(username: string) {}
+  async findByUsername(username: string) {
+    const user = await this.usersRepository.findOne({
+      where: { username },
+    });
+    if (!user) {
+      throw new NotFoundException('Người dùng không tồn tại');
+    }
+    return user;
+  }
 
-  update(id: string, dto: UpdateUserDto) {}
-
-  deactivate(id: string) {}
+  async validateUser(username: string, password: string): Promise<User> {
+    const user = await this.usersRepository.findOne({
+      where: { username },
+      select: {
+        passwordHash: true,
+      },
+    });
+    if (!user) {
+      throw new NotFoundException('Người dùng không tồn tại');
+    }
+    const isPasswordValid = await bcrypt.compare(password, user.passwordHash);
+    if (!isPasswordValid) {
+      throw new NotFoundException('Mật khẩu không đúng');
+    }
+    return user;
+  }
 }

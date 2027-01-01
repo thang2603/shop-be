@@ -23,10 +23,7 @@ export class User {
   passwordHash: string;
 
   @Column({ name: 'full_name', type: 'varchar', length: 150, nullable: true })
-  fullName: string | null;
-
-  @Column({ name: 'phone', type: 'varchar', length: 20, nullable: true })
-  phone: string | null;
+  fullName?: string | null;
 
   @Column({
     name: 'role',
@@ -34,7 +31,7 @@ export class User {
     enum: UserRole,
     default: UserRole.STAFF,
   })
-  role: UserRole;
+  role?: UserRole;
 
   @Column({ name: 'is_active', type: 'boolean', default: true })
   isActive: boolean;
